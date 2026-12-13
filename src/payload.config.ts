@@ -1,13 +1,24 @@
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { postgresAdapter } from '@payloadcms/db-postgres'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { Brands } from './collections/Brands'
+import { Models } from './collections/Models'
+import { BodyTypes } from './collections/BodyTypes'
+import { Vehicles } from './collections/Vehicles'
+import { BlogCategories } from './collections/BlogCategories'
+import { Articles } from './collections/Articles'
+import { Departments } from './collections/Departments'
+import { JobOffers } from './collections/JobOffers'
+import { Forms } from './collections/Forms'
+import { Reviews } from './collections/Reviews'
+import { SiteSettings } from './globals/SiteSettings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -21,7 +32,22 @@ export default buildConfig({
     },
   },
   
-  collections: [Users, Media],
+  collections: [Users,
+  Media,
+  Brands,
+  Models,
+  BodyTypes,
+  Vehicles,
+  BlogCategories,
+  Articles,
+  Departments,
+  JobOffers,
+  Forms,
+  Reviews,
+  ],
+  globals: [
+  SiteSettings,
+  ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
