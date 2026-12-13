@@ -1,19 +1,45 @@
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { postgresAdapter } from '@payloadcms/db-postgres'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { Brands } from './collections/Brands'
+import { Models } from './collections/Models'
+import { BodyTypes } from './collections/BodyTypes'
+import { Vehicles } from './collections/Vehicles'
+import { BlogCategories } from './collections/BlogCategories'
+import { Articles } from './collections/Articles'
+import { Departments } from './collections/Departments'
+import { JobOffers } from './collections/JobOffers'
+import { Forms } from './collections/Forms'
+import { Reviews } from './collections/Reviews'
+import { SiteSettings } from './globals/SiteSettings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+const serverURL =
+  process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+
+const allowedOrigins = [
+  serverURL,
+  process.env.NEXT_PUBLIC_SERVER_URL,
+  process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined,
+  process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : undefined,
+  'http://localhost:3000',
+].filter(Boolean) as string[]
+
 export default buildConfig({
-  serverURL: process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000',
+  serverURL,
+  cors: allowedOrigins,
+  csrf: allowedOrigins,
   admin: {
     user: Users.slug,
     importMap: {
@@ -21,7 +47,22 @@ export default buildConfig({
     },
   },
   
-  collections: [Users, Media],
+  collections: [Users,
+  Media,
+  Brands,
+  Models,
+  BodyTypes,
+  Vehicles,
+  BlogCategories,
+  Articles,
+  Departments,
+  JobOffers,
+  Forms,
+  Reviews,
+  ],
+  globals: [
+  SiteSettings,
+  ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

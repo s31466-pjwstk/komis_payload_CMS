@@ -1,13 +1,41 @@
 import type { CollectionConfig } from 'payload'
+import { isAdmin, isAdminFieldLevel, isAdminOrStaff } from '../access/roles'
 
 export const Users: CollectionConfig = {
   slug: 'users',
+  auth: true,
   admin: {
     useAsTitle: 'email',
   },
-  auth: true,
+  access: {
+    read: isAdminOrStaff,
+    create: isAdmin,
+    update: ({ req: { user }, id }) => {
+      if (user?.role === 'admin') return true
+      return user?.id === id
+    },
+    delete: isAdmin,
+  },
   fields: [
-    // Email added by default
-    // Add more fields as needed
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      label: 'Imię i nazwisko',
+    },
+    {
+      name: 'role',
+      type: 'select',
+      required: true,
+      defaultValue: 'staff',
+      label: 'Rola',
+      access: {
+        update: isAdminFieldLevel,
+      },
+      options: [
+        { label: 'Administrator', value: 'admin' },
+        { label: 'Pracownik komisu', value: 'staff' },
+      ],
+    },
   ],
 }
