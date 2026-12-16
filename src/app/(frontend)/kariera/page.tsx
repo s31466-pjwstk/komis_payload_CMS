@@ -1,23 +1,40 @@
 import Link from 'next/link'
+import { BriefcaseIcon, ClockIcon, MapPinIcon } from '@/components/icons'
 import { jobs } from '@/data/mock'
 
 export default function CareerPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-14">
-      <h1 className="text-5xl font-extrabold">Kariera</h1>
-      <h2 className="mt-8 text-xl font-bold">
-        Oferty pracy <span className="text-gray-500">({jobs.length})</span>
-      </h2>
-      <div className="mt-6 space-y-4">
+    <div className="container-page py-12">
+      <h1 className="text-4xl font-medium md:text-5xl">Kariera</h1>
+      <p className="mt-2 text-lg">Oferty pracy ({jobs.length})</p>
+
+      <div className="mt-8 space-y-6">
         {jobs.map((j) => (
-          <div key={j.id} className="flex flex-col gap-4 rounded-lg border border-gray-300 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div
+            key={j.id}
+            className="flex flex-col gap-4 rounded-lg border border-gray-200 bg-white p-6 sm:flex-row sm:items-center sm:justify-between"
+          >
             <div>
-              <h3 className="text-2xl font-bold">{j.title}</h3>
-              <p className="mt-3 text-sm text-gray-500">
-                {j.workload} · {j.workMode} · {j.contractType}
-              </p>
+              <h2 className="text-xl font-medium md:text-2xl">{j.title}</h2>
+              <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-500">
+                <li className="flex items-center gap-2">
+                  <ClockIcon className="size-4" />
+                  Wymiar pracy: <span>{j.workload}</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <MapPinIcon className="size-4" />
+                  Tryb pracy: <span>{j.workMode}</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <BriefcaseIcon className="size-4" />
+                  Rodzaj umowy: <span>{j.contractType}</span>
+                </li>
+              </ul>
             </div>
-            <Link href={`/kariera/${j.slug}`} className="rounded-md bg-brand px-5 py-3 text-center text-sm font-semibold text-white">
+            <Link
+              href={`/kariera/${j.slug}`}
+              className="shrink-0 rounded-md bg-brand px-4 py-2.5 text-center text-sm font-semibold text-white hover:opacity-90"
+            >
               Zobacz szczegóły
             </Link>
           </div>
