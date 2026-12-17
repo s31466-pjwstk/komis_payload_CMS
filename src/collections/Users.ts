@@ -3,6 +3,10 @@ import { isAdmin, isAdminFieldLevel, isAdminOrStaff } from '../access/roles'
 
 export const Users: CollectionConfig = {
   slug: 'users',
+  labels: {
+    singular: 'Użytkownik',
+    plural: 'Użytkownicy',
+  },
   auth: true,
   admin: {
     useAsTitle: 'email',
@@ -21,7 +25,7 @@ export const Users: CollectionConfig = {
       name: 'name',
       type: 'text',
       required: true,
-      label: 'Full Name',
+      label: 'Imię i nazwisko',
     },
     {
       name: 'role',
@@ -29,13 +33,13 @@ export const Users: CollectionConfig = {
       required: true,
       defaultValue: 'staff',
       saveToJWT: true,
-      label: 'Role',
+      label: 'Rola',
       access: {
         update: isAdminFieldLevel,
       },
       options: [
         { label: 'Administrator', value: 'admin' },
-        { label: 'Staff', value: 'staff' },
+        { label: 'Pracownik komisu', value: 'staff' },
       ],
     },
   ],

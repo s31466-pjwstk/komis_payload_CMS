@@ -3,6 +3,10 @@ import { isAdmin, isAdminOrStaff } from '../access/roles'
 
 export const Forms: CollectionConfig = {
   slug: 'forms',
+  labels: {
+    singular: 'Formularz kontaktowy',
+    plural: 'Formularze',
+  },
   admin: {
     useAsTitle: 'senderName',
   },
@@ -17,30 +21,30 @@ export const Forms: CollectionConfig = {
       name: 'senderName',
       type: 'text',
       required: true,
-      label: 'Sender Name',
+      label: 'Imię nadawcy',
     },
     {
       name: 'email',
       type: 'email',
       required: true,
-      label: 'Email Address',
+      label: 'Adres e-mail',
     },
     {
       name: 'phone',
       type: 'text',
-      label: 'Phone Number',
+      label: 'Numer telefonu',
     },
     {
       name: 'message',
       type: 'textarea',
       required: true,
-      label: 'Message',
+      label: 'Treść wiadomości',
     },
     {
       name: 'isRead',
       type: 'checkbox',
       defaultValue: false,
-      label: 'Read',
+      label: 'Przeczytana',
     },
   ],
 }

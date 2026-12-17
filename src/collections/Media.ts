@@ -3,6 +3,10 @@ import { isAdminOrStaff } from '../access/roles'
 
 export const Media: CollectionConfig = {
   slug: 'media',
+  labels: {
+    singular: 'Plik mediów',
+    plural: 'Media',
+  },
   upload: true,
   access: {
     read: () => true,
@@ -15,7 +19,7 @@ export const Media: CollectionConfig = {
       name: 'alt',
       type: 'text',
       required: true,
-      label: 'Alt Text',
+      label: 'Tekst alternatywny',
     },
   ],
 }

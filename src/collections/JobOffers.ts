@@ -3,6 +3,10 @@ import { isAdminOrStaff } from '../access/roles'
 
 export const JobOffers: CollectionConfig = {
   slug: 'job-offers',
+  labels: {
+    singular: 'Oferta pracy',
+    plural: 'Oferty pracy',
+  },
   admin: {
     useAsTitle: 'title',
   },
@@ -27,24 +31,24 @@ export const JobOffers: CollectionConfig = {
       name: 'title',
       type: 'text',
       required: true,
-      label: 'Job Title',
+      label: 'Nazwa stanowiska',
     },
     {
       name: 'department',
       type: 'relationship',
       relationTo: 'departments',
       required: true,
-      label: 'Department',
+      label: 'Dział',
     },
     {
       name: 'workMode',
       type: 'select',
       required: true,
-      label: 'Work Mode',
+      label: 'Tryb pracy',
       options: [
-        { label: 'On-site', value: 'onsite' },
-        { label: 'Hybrid', value: 'hybrid' },
-        { label: 'Remote', value: 'remote' },
+        { label: 'Stacjonarnie', value: 'onsite' },
+        { label: 'Hybrydowo', value: 'hybrid' },
+        { label: 'Zdalnie', value: 'remote' },
       ],
     },
     {
@@ -52,45 +56,34 @@ export const JobOffers: CollectionConfig = {
       type: 'select',
       required: true,
       defaultValue: 'full-time',
-      label: 'Workload',
+      label: 'Wymiar pracy',
       options: [
-        { label: 'Full-time', value: 'full-time' },
-        { label: 'Part-time', value: 'part-time' },
+        { label: 'Pełny etat', value: 'full-time' },
+        { label: 'Część etatu', value: 'part-time' },
       ],
     },
     {
       name: 'contractType',
       type: 'select',
       required: true,
-      label: 'Contract Type',
+      label: 'Rodzaj umowy',
       options: [
-        { label: 'Employment Contract', value: 'employment' },
+        { label: 'Umowa o pracę', value: 'employment' },
         { label: 'B2B', value: 'b2b' },
-        { label: 'Mandate Contract', value: 'mandate' },
+        { label: 'Umowa zlecenie', value: 'mandate' },
       ],
     },
     {
-      name: 'responsibilities',
+      name: 'description',
       type: 'richText',
       required: true,
-      label: 'Responsibilities',
-    },
-    {
-      name: 'requirements',
-      type: 'richText',
-      required: true,
-      label: 'Requirements',
-    },
-    {
-      name: 'niceToHave',
-      type: 'richText',
-      label: 'Nice to Have',
+      label: 'Opis',
     },
     {
       name: 'isActive',
       type: 'checkbox',
       defaultValue: true,
-      label: 'Active Offer',
+      label: 'Oferta aktywna',
     },
     {
       name: 'createdBy',
@@ -99,7 +92,7 @@ export const JobOffers: CollectionConfig = {
       admin: {
         readOnly: true,
       },
-      label: 'Created By',
+      label: 'Dodane przez',
     },
   ],
 }

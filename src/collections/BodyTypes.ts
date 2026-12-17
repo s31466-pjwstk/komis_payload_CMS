@@ -3,6 +3,10 @@ import { isAdminOrStaff } from '../access/roles'
 
 export const BodyTypes: CollectionConfig = {
   slug: 'body-types',
+  labels: {
+    singular: 'Typ nadwozia',
+    plural: 'Typy nadwozia',
+  },
   admin: {
     useAsTitle: 'name',
   },
@@ -18,7 +22,7 @@ export const BodyTypes: CollectionConfig = {
       type: 'text',
       required: true,
       unique: true,
-      label: 'Body Type',
+      label: 'Typ nadwozia',
     },
     {
       name: 'slug',
@@ -32,7 +36,7 @@ export const BodyTypes: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       required: true,
-      label: 'Body Type Image',
+      label: 'Zdjęcie typu nadwozia',
     },
   ],
 }

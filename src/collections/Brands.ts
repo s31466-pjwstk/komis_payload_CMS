@@ -3,6 +3,10 @@ import { isAdminOrStaff } from '../access/roles'
 
 export const Brands: CollectionConfig = {
   slug: 'brands',
+  labels: {
+    singular: 'Marka',
+    plural: 'Marki',
+  },
   admin: {
     useAsTitle: 'name',
   },
@@ -18,7 +22,7 @@ export const Brands: CollectionConfig = {
       type: 'text',
       required: true,
       unique: true,
-      label: 'Brand Name',
+      label: 'Nazwa marki',
     },
     {
       name: 'slug',
@@ -31,7 +35,7 @@ export const Brands: CollectionConfig = {
       name: 'isPopular',
       type: 'checkbox',
       defaultValue: false,
-      label: 'Popular Brand',
+      label: 'Popularna marka',
     },
   ],
 }

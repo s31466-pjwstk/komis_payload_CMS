@@ -3,6 +3,10 @@ import { isAdminOrStaff } from '../access/roles'
 
 export const Articles: CollectionConfig = {
   slug: 'articles',
+  labels: {
+    singular: 'Artykuł',
+    plural: 'Artykuły',
+  },
   admin: {
     useAsTitle: 'title',
   },
@@ -27,7 +31,7 @@ export const Articles: CollectionConfig = {
       name: 'title',
       type: 'text',
       required: true,
-      label: 'Article Title',
+      label: 'Tytuł artykułu',
     },
     {
       name: 'slug',
@@ -40,23 +44,23 @@ export const Articles: CollectionConfig = {
       name: 'excerpt',
       type: 'textarea',
       required: true,
-      label: 'Excerpt (card summary)',
+      label: 'Krótki opis',
     },
     {
       name: 'content',
       type: 'richText',
       required: true,
-      label: 'Article Content',
+      label: 'Treść artykułu',
     },
     {
       name: 'status',
       type: 'select',
       required: true,
       defaultValue: 'draft',
-      label: 'Publication Status',
+      label: 'Status publikacji',
       options: [
-        { label: 'Draft', value: 'draft' },
-        { label: 'Published', value: 'published' },
+        { label: 'Szkic', value: 'draft' },
+        { label: 'Opublikowany', value: 'published' },
       ],
     },
     {
@@ -64,14 +68,14 @@ export const Articles: CollectionConfig = {
       type: 'relationship',
       relationTo: 'blog-categories',
       required: true,
-      label: 'Category',
+      label: 'Kategoria',
     },
     {
       name: 'coverImage',
       type: 'upload',
       relationTo: 'media',
       required: true,
-      label: 'Cover Image',
+      label: 'Zdjęcie główne artykułu',
     },
     {
       name: 'relatedArticles',
@@ -79,7 +83,7 @@ export const Articles: CollectionConfig = {
       relationTo: 'articles',
       hasMany: true,
       maxRows: 3,
-      label: 'Related Articles / You may also like (max. 3)',
+      label: 'Polecane artykuły',
     },
     {
       name: 'author',
@@ -88,7 +92,7 @@ export const Articles: CollectionConfig = {
       admin: {
         readOnly: true,
       },
-      label: 'Author',
+      label: 'Autor',
     },
   ],
 }

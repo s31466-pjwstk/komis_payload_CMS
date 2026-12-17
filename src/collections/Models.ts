@@ -3,6 +3,10 @@ import { isAdminOrStaff } from '../access/roles'
 
 export const Models: CollectionConfig = {
   slug: 'models',
+  labels: {
+    singular: 'Model',
+    plural: 'Modele',
+  },
   admin: {
     useAsTitle: 'name',
   },
@@ -17,7 +21,7 @@ export const Models: CollectionConfig = {
       name: 'name',
       type: 'text',
       required: true,
-      label: 'Model Name',
+      label: 'Nazwa modelu',
     },
     {
       name: 'slug',
@@ -31,7 +35,7 @@ export const Models: CollectionConfig = {
       type: 'relationship',
       relationTo: 'brands',
       required: true,
-      label: 'Brand',
+      label: 'Marka',
     },
   ],
 }
