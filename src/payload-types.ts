@@ -231,7 +231,7 @@ export interface BodyType {
 export interface Vehicle {
   id: number;
   slug: string;
-  status: 'available' | 'reserved' | 'sold';
+  status: 'active' | 'draft' | 'inactive';
   model: number | Model;
   bodyType: number | BodyType;
   version?: string | null;
@@ -246,6 +246,7 @@ export interface Vehicle {
   color?: string | null;
   seats?: number | null;
   vin?: string | null;
+  description?: string | null;
   features?:
     | {
         sectionName: string;
@@ -258,7 +259,7 @@ export interface Vehicle {
         id?: string | null;
       }[]
     | null;
-  images: (number | Media)[];
+  images: number | Media;
   createdBy?: (number | null) | User;
   updatedAt: string;
   createdAt: string;
@@ -327,7 +328,7 @@ export interface JobOffer {
   workMode: 'onsite' | 'hybrid' | 'remote';
   workload: 'full-time' | 'part-time';
   contractType: 'employment' | 'b2b' | 'mandate';
-  responsibilities: {
+  description: {
     root: {
       type: string;
       children: {
@@ -342,36 +343,6 @@ export interface JobOffer {
     };
     [k: string]: unknown;
   };
-  requirements: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  niceToHave?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
   isActive?: boolean | null;
   createdBy?: (number | null) | User;
   updatedAt: string;
@@ -614,6 +585,7 @@ export interface VehiclesSelect<T extends boolean = true> {
   color?: T;
   seats?: T;
   vin?: T;
+  description?: T;
   features?:
     | T
     | {
@@ -677,9 +649,7 @@ export interface JobOffersSelect<T extends boolean = true> {
   workMode?: T;
   workload?: T;
   contractType?: T;
-  responsibilities?: T;
-  requirements?: T;
-  niceToHave?: T;
+  description?: T;
   isActive?: T;
   createdBy?: T;
   updatedAt?: T;
