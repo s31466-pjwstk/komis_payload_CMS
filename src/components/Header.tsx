@@ -3,10 +3,11 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
+import { CloseIcon, MenuIcon } from './icons'
+import { Logo } from './Logo'
 
 const links = [
   { href: '/samochody', label: 'Samochody' },
-  { href: '/o-nas', label: 'O nas' },
   { href: '/blog', label: 'Blog' },
   { href: '/kariera', label: 'Kariera' },
   { href: '/kontakt', label: 'Kontakt' },
@@ -15,26 +16,29 @@ const links = [
 export function Header() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
 
   return (
     <header className="border-b border-gray-200 bg-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4">
-        <Link href="/" className="text-2xl font-extrabold tracking-tight">
-          <span className="text-brand">AUTO</span> KOMIS
+      <div className="container-page flex h-[74px] items-center justify-between">
+        <Link href="/" aria-label="Auto Komis – strona główna">
+          <Logo />
         </Link>
         <button
-          className="rounded border px-3 py-1 md:hidden"
+          type="button"
+          className="rounded-md border border-gray-300 p-2 md:hidden"
           onClick={() => setOpen(!open)}
-          aria-label="Menu"
+          aria-label={open ? 'Zamknij menu' : 'Otwórz menu'}
+          aria-expanded={open}
         >
-          ☰
+          {open ? <CloseIcon className="size-5" /> : <MenuIcon className="size-5" />}
         </button>
-        <nav className="hidden gap-8 md:flex">
+        <nav className="hidden gap-4 md:flex" aria-label="Główne menu">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className={`font-semibold ${pathname.startsWith(l.href) ? 'text-brand' : ''}`}
+              className={`text-[15px] font-semibold hover:text-brand ${isActive(l.href) ? 'text-brand' : ''}`}
             >
               {l.label}
             </Link>
@@ -42,9 +46,14 @@ export function Header() {
         </nav>
       </div>
       {open && (
-        <nav className="flex flex-col gap-3 border-t px-4 py-3 md:hidden">
+        <nav className="container-page flex flex-col gap-1 border-t border-gray-200 py-3 md:hidden" aria-label="Menu mobilne">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="font-semibold">
+            <Link
+              key={l.href}
+              href={l.href}
+              onClick={() => setOpen(false)}
+              className={`rounded-md px-2 py-2 font-semibold ${isActive(l.href) ? 'text-brand' : ''}`}
+            >
               {l.label}
             </Link>
           ))}

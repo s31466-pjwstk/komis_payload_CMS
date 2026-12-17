@@ -11,9 +11,10 @@ export type Vehicle = {
   fuelType: 'Benzyna' | 'Diesel' | 'Hybryda' | 'Elektryczny' | 'LPG'
   transmission: 'Manualna' | 'Automatyczna'
   bodyType: string
-  enginePower: number
-  engineCapacity: number
-  color: string
+  engineVersion?: string
+  enginePower?: number
+  engineCapacity?: number
+  color?: string
   seats?: number
   image: string
   equipment?: { group: string; items: string[] }[]
@@ -37,4 +38,21 @@ export type JobOffer = {
   workMode: string
   contractType: string
   workload: string
+  intro: string
+  responsibilities: string[]
+  requirements: string[]
+  niceToHave: string[]
+}
+
+export type Review = {
+  id: string
+  author: string
+  rating: number
+  content: string
+}
+
+export type BodyType = {
+  slug: string
+  name: string
+  image: string
 }
