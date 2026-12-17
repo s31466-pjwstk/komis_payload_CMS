@@ -18,7 +18,7 @@ export const BodyTypes: CollectionConfig = {
       type: 'text',
       required: true,
       unique: true,
-      label: 'Typ nadwozia',
+      label: 'Body Type',
     },
     {
       name: 'slug',
@@ -32,7 +32,7 @@ export const BodyTypes: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       required: true,
-      label: 'Zdjęcie typu nadwozia',
+      label: 'Body Type Image',
     },
   ],
 }

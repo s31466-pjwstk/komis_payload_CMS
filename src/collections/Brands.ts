@@ -18,7 +18,7 @@ export const Brands: CollectionConfig = {
       type: 'text',
       required: true,
       unique: true,
-      label: 'Nazwa marki',
+      label: 'Brand Name',
     },
     {
       name: 'slug',
@@ -31,7 +31,7 @@ export const Brands: CollectionConfig = {
       name: 'isPopular',
       type: 'checkbox',
       defaultValue: false,
-      label: 'Popularna marka',
+      label: 'Popular Brand',
     },
   ],
 }

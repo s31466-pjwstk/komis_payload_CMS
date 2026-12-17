@@ -17,7 +17,7 @@ export const Reviews: CollectionConfig = {
       name: 'authorName',
       type: 'text',
       required: true,
-      label: 'Autor opinii (np. Michał W.)',
+      label: 'Author Name (e.g. Michael W.)',
     },
     {
       name: 'rating',
@@ -26,13 +26,13 @@ export const Reviews: CollectionConfig = {
       min: 1,
       max: 5,
       defaultValue: 5,
-      label: 'Ocena (1–5)',
+      label: 'Rating (1-5)',
     },
     {
       name: 'content',
       type: 'textarea',
       required: true,
-      label: 'Treść opinii',
+      label: 'Review Content',
     },
   ],
 }

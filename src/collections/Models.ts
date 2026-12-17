@@ -17,7 +17,7 @@ export const Models: CollectionConfig = {
       name: 'name',
       type: 'text',
       required: true,
-      label: 'Nazwa modelu',
+      label: 'Model Name',
     },
     {
       name: 'slug',
@@ -31,7 +31,7 @@ export const Models: CollectionConfig = {
       type: 'relationship',
       relationTo: 'brands',
       required: true,
-      label: 'Marka',
+      label: 'Brand',
     },
   ],
 }

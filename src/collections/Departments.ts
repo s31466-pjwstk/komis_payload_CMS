@@ -18,7 +18,7 @@ export const Departments: CollectionConfig = {
       type: 'text',
       required: true,
       unique: true,
-      label: 'Nazwa działu (np. Sprzedaż)',
+      label: 'Department Name (e.g. Sales)',
     },
   ],
 }

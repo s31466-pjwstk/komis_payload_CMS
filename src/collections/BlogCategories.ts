@@ -18,7 +18,7 @@ export const BlogCategories: CollectionConfig = {
       type: 'text',
       required: true,
       unique: true,
-      label: 'Nazwa kategorii',
+      label: 'Category Name',
     },
     {
       name: 'slug',

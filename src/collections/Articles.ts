@@ -27,7 +27,7 @@ export const Articles: CollectionConfig = {
       name: 'title',
       type: 'text',
       required: true,
-      label: 'Tytuł artykułu',
+      label: 'Article Title',
     },
     {
       name: 'slug',
@@ -40,23 +40,23 @@ export const Articles: CollectionConfig = {
       name: 'excerpt',
       type: 'textarea',
       required: true,
-      label: 'Krótki opis (zajawka na kartę)',
+      label: 'Excerpt (card summary)',
     },
     {
       name: 'content',
       type: 'richText',
       required: true,
-      label: 'Treść artykułu',
+      label: 'Article Content',
     },
     {
       name: 'status',
       type: 'select',
       required: true,
       defaultValue: 'draft',
-      label: 'Status publikacji',
+      label: 'Publication Status',
       options: [
-        { label: 'Szkic', value: 'draft' },
-        { label: 'Opublikowany', value: 'published' },
+        { label: 'Draft', value: 'draft' },
+        { label: 'Published', value: 'published' },
       ],
     },
     {
@@ -64,14 +64,14 @@ export const Articles: CollectionConfig = {
       type: 'relationship',
       relationTo: 'blog-categories',
       required: true,
-      label: 'Kategoria',
+      label: 'Category',
     },
     {
       name: 'coverImage',
       type: 'upload',
       relationTo: 'media',
       required: true,
-      label: 'Zdjęcie główne artykułu',
+      label: 'Cover Image',
     },
     {
       name: 'relatedArticles',
@@ -79,7 +79,7 @@ export const Articles: CollectionConfig = {
       relationTo: 'articles',
       hasMany: true,
       maxRows: 3,
-      label: 'Polecane artykuły (To też może Cię zainteresować)',
+      label: 'Related Articles / You may also like (max. 3)',
     },
     {
       name: 'author',
@@ -88,7 +88,7 @@ export const Articles: CollectionConfig = {
       admin: {
         readOnly: true,
       },
-      label: 'Autor',
+      label: 'Author',
     },
   ],
 }

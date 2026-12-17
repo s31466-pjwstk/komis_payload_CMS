@@ -15,7 +15,7 @@ export const Media: CollectionConfig = {
       name: 'alt',
       type: 'text',
       required: true,
-      label: 'Tekst alternatywny (ALT)',
+      label: 'Alt Text',
     },
   ],
 }
