@@ -246,10 +246,15 @@ export interface Vehicle {
   color?: string | null;
   seats?: number | null;
   vin?: string | null;
-  description?: string | null;
   features?:
     | {
-        name: string;
+        sectionName: string;
+        items?:
+          | {
+              name: string;
+              id?: string | null;
+            }[]
+          | null;
         id?: string | null;
       }[]
     | null;
@@ -609,11 +614,16 @@ export interface VehiclesSelect<T extends boolean = true> {
   color?: T;
   seats?: T;
   vin?: T;
-  description?: T;
   features?:
     | T
     | {
-        name?: T;
+        sectionName?: T;
+        items?:
+          | T
+          | {
+              name?: T;
+              id?: T;
+            };
         id?: T;
       };
   images?: T;
@@ -753,6 +763,7 @@ export interface SiteSetting {
   socialMediaLink?:
     | {
         url: string;
+        svgLogo?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -773,6 +784,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | T
     | {
         url?: T;
+        svgLogo?: T;
         id?: T;
       };
   updatedAt?: T;
