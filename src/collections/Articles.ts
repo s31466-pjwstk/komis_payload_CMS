@@ -3,6 +3,10 @@ import { isAdminOrStaff } from '../access/roles'
 
 export const Articles: CollectionConfig = {
   slug: 'articles',
+  labels: {
+    singular: 'Artykuł',
+    plural: 'Artykuły',
+  },
   admin: {
     useAsTitle: 'title',
   },
@@ -40,7 +44,7 @@ export const Articles: CollectionConfig = {
       name: 'excerpt',
       type: 'textarea',
       required: true,
-      label: 'Krótki opis (zajawka na kartę)',
+      label: 'Krótki opis',
     },
     {
       name: 'content',
@@ -79,7 +83,7 @@ export const Articles: CollectionConfig = {
       relationTo: 'articles',
       hasMany: true,
       maxRows: 3,
-      label: 'Polecane artykuły (To też może Cię zainteresować)',
+      label: 'Polecane artykuły',
     },
     {
       name: 'author',

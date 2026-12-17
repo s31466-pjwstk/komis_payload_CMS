@@ -3,6 +3,10 @@ import { isAdminOrStaff } from '../access/roles'
 
 export const Reviews: CollectionConfig = {
   slug: 'reviews',
+  labels: {
+    singular: 'Opinia',
+    plural: 'Opinie',
+  },
   admin: {
     useAsTitle: 'authorName',
   },
@@ -17,7 +21,7 @@ export const Reviews: CollectionConfig = {
       name: 'authorName',
       type: 'text',
       required: true,
-      label: 'Autor opinii (np. Michał W.)',
+      label: 'Autor opinii',
     },
     {
       name: 'rating',
@@ -26,7 +30,7 @@ export const Reviews: CollectionConfig = {
       min: 1,
       max: 5,
       defaultValue: 5,
-      label: 'Ocena (1–5)',
+      label: 'Ocena (1-5)',
     },
     {
       name: 'content',

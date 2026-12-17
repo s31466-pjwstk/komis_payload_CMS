@@ -41,13 +41,18 @@ export const SiteSettings: GlobalConfig = {
     {
       name: 'socialMediaLink',
       type: 'array',
-      label: 'Linki social media',
+      label: 'Social media',
       fields: [
         {
           name: 'url',
           type: 'text',
           required: true,
           label: 'Adres URL',
+        },
+        {
+          name: 'svgLogo',
+          type: 'text',
+          label: 'Logo (jako svg)',
         },
       ],
     },

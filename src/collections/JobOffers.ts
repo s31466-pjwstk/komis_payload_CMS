@@ -3,6 +3,10 @@ import { isAdminOrStaff } from '../access/roles'
 
 export const JobOffers: CollectionConfig = {
   slug: 'job-offers',
+  labels: {
+    singular: 'Oferta pracy',
+    plural: 'Oferty pracy',
+  },
   admin: {
     useAsTitle: 'title',
   },
@@ -70,21 +74,10 @@ export const JobOffers: CollectionConfig = {
       ],
     },
     {
-      name: 'responsibilities',
+      name: 'description',
       type: 'richText',
       required: true,
-      label: 'Twoje zadania',
-    },
-    {
-      name: 'requirements',
-      type: 'richText',
-      required: true,
-      label: 'Czego oczekujemy',
-    },
-    {
-      name: 'niceToHave',
-      type: 'richText',
-      label: 'Mile widziane',
+      label: 'Opis',
     },
     {
       name: 'isActive',

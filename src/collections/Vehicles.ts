@@ -3,6 +3,10 @@ import { isAdminOrStaff } from '../access/roles'
 
 export const Vehicles: CollectionConfig = {
   slug: 'vehicles',
+  labels: {
+    singular: 'Pojazd',
+    plural: 'Pojazdy',
+},
   admin: {
     useAsTitle: 'slug',
   },
@@ -34,12 +38,12 @@ export const Vehicles: CollectionConfig = {
       name: 'status',
       type: 'select',
       required: true,
-      defaultValue: 'available',
+      defaultValue: 'draft',
       label: 'Status ogłoszenia',
       options: [
-        { label: 'Dostępny', value: 'available' },
-        { label: 'Zarezerwowany', value: 'reserved' },
-        { label: 'Sprzedany', value: 'sold' },
+        { label: 'Aktywne', value: 'active' },
+        { label: 'Szkic', value: 'draft' },
+        { label: 'Nieaktywne (samochód sprzedany)', value: 'inactive' },
       ],
     },
     {
@@ -59,7 +63,7 @@ export const Vehicles: CollectionConfig = {
     {
       name: 'version',
       type: 'text',
-      label: 'Wersja wyposażenia (np. Style)',
+      label: 'Wersja',
     },
     {
       name: 'year',
@@ -144,10 +148,23 @@ export const Vehicles: CollectionConfig = {
       label: 'Wyposażenie',
       fields: [
         {
-          name: 'name',
+          name: 'sectionName',
           type: 'text',
           required: true,
-          label: 'Element wyposażenia',
+          label: 'Nazwa sekcji',
+        },
+        {
+          name: 'items',
+          type: 'array',
+          label: 'Elementy wyposażenia',
+          fields: [
+            {
+              name: 'name',
+              type: 'text',
+              required: true,
+              label: 'Element wyposażenia',
+            },
+          ],
         },
       ],
     },
@@ -155,9 +172,8 @@ export const Vehicles: CollectionConfig = {
       name: 'images',
       type: 'upload',
       relationTo: 'media',
-      hasMany: true,
       required: true,
-      label: 'Zdjęcia pojazdu (pierwsze zdjęcie jest zdjęciem głównym)',
+      label: 'Zdjęcia pojazdu',
     },
     {
       name: 'createdBy',

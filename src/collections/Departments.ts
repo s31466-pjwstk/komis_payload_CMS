@@ -3,6 +3,10 @@ import { isAdminOrStaff } from '../access/roles'
 
 export const Departments: CollectionConfig = {
   slug: 'departments',
+  labels: {
+    singular: 'Dział',
+    plural: 'Działy',
+  },
   admin: {
     useAsTitle: 'name',
   },

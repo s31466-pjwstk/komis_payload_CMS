@@ -231,7 +231,7 @@ export interface BodyType {
 export interface Vehicle {
   id: number;
   slug: string;
-  status: 'available' | 'reserved' | 'sold';
+  status: 'active' | 'draft' | 'inactive';
   model: number | Model;
   bodyType: number | BodyType;
   version?: string | null;
@@ -249,11 +249,17 @@ export interface Vehicle {
   description?: string | null;
   features?:
     | {
-        name: string;
+        sectionName: string;
+        items?:
+          | {
+              name: string;
+              id?: string | null;
+            }[]
+          | null;
         id?: string | null;
       }[]
     | null;
-  images: (number | Media)[];
+  images: number | Media;
   createdBy?: (number | null) | User;
   updatedAt: string;
   createdAt: string;
@@ -322,7 +328,7 @@ export interface JobOffer {
   workMode: 'onsite' | 'hybrid' | 'remote';
   workload: 'full-time' | 'part-time';
   contractType: 'employment' | 'b2b' | 'mandate';
-  responsibilities: {
+  description: {
     root: {
       type: string;
       children: {
@@ -337,36 +343,6 @@ export interface JobOffer {
     };
     [k: string]: unknown;
   };
-  requirements: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  niceToHave?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
   isActive?: boolean | null;
   createdBy?: (number | null) | User;
   updatedAt: string;
@@ -613,7 +589,13 @@ export interface VehiclesSelect<T extends boolean = true> {
   features?:
     | T
     | {
-        name?: T;
+        sectionName?: T;
+        items?:
+          | T
+          | {
+              name?: T;
+              id?: T;
+            };
         id?: T;
       };
   images?: T;
@@ -667,9 +649,7 @@ export interface JobOffersSelect<T extends boolean = true> {
   workMode?: T;
   workload?: T;
   contractType?: T;
-  responsibilities?: T;
-  requirements?: T;
-  niceToHave?: T;
+  description?: T;
   isActive?: T;
   createdBy?: T;
   updatedAt?: T;
@@ -753,6 +733,7 @@ export interface SiteSetting {
   socialMediaLink?:
     | {
         url: string;
+        svgLogo?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -773,6 +754,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | T
     | {
         url?: T;
+        svgLogo?: T;
         id?: T;
       };
   updatedAt?: T;

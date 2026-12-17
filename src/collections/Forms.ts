@@ -3,6 +3,10 @@ import { isAdmin, isAdminOrStaff } from '../access/roles'
 
 export const Forms: CollectionConfig = {
   slug: 'forms',
+  labels: {
+    singular: 'Formularz kontaktowy',
+    plural: 'Formularze',
+  },
   admin: {
     useAsTitle: 'senderName',
   },

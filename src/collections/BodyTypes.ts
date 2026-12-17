@@ -3,6 +3,10 @@ import { isAdminOrStaff } from '../access/roles'
 
 export const BodyTypes: CollectionConfig = {
   slug: 'body-types',
+  labels: {
+    singular: 'Typ nadwozia',
+    plural: 'Typy nadwozia',
+  },
   admin: {
     useAsTitle: 'name',
   },

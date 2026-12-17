@@ -3,6 +3,10 @@ import { isAdminOrStaff } from '../access/roles'
 
 export const BlogCategories: CollectionConfig = {
   slug: 'blog-categories',
+  labels: {
+    singular: 'Kategoria bloga',
+    plural: 'Kategorie bloga',
+  },
   admin: {
     useAsTitle: 'name',
   },
