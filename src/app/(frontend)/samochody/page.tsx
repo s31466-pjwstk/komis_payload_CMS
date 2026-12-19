@@ -1,51 +1,54 @@
 import Link from 'next/link'
+import { BrandModelSelects } from '@/components/BrandModelSelects'
 import { CarCard } from '@/components/CarCard'
-import { Pagination } from '@/components/Pagination'
-import { SortSelect } from '@/components/SortSelect'
 import { Select, inputClass } from '@/components/ui'
-import { bodyTypes, vehicles } from '@/data/mock'
 import { pluralOffers } from '@/lib/format'
-import { paginate } from '@/lib/paginate'
+import { fuelType as fuelOptions, transmission as transmissionOptions } from '@/lib/options'
+import { getBodyTypes, getBrands, getModelsByBrand, getVehicles } from '../queries/actions'
+import { Pagination } from '@/components/Pagination'
 
 type Search = Record<string, string | undefined>
 
 const label = 'block text-sm font-semibold'
 
+function optionalNumber(value: string | undefined) {
+  if (typeof value !== 'string' || !value.trim()) return undefined
+  const number = Number(value)
+  return Number.isFinite(number) ? number : undefined
+}
+
 export default async function CarsPage({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams
+  const [brands, bodyTypes] = await Promise.all([getBrands(), getBodyTypes()])
+  const selectedBrand =
+    brands.find((b) => b.name === sp.brand) ?? brands.find((b) => b.slug === sp.brand)
+  const brand = selectedBrand?.name ?? ''
+  const models = await getModelsByBrand(brand)
+  const model = models.find((m) => m.name === sp.model)?.name ?? ''
+  const bodyType = bodyTypes.find(({ name }) => name === sp.bodyType)?.name
+  const fuelType = fuelOptions.find(({ value }) => value === sp.fuelType)?.value
+  const transmission = transmissionOptions.find(({ value }) => value === sp.transmission)?.value
 
-  const brands = [...new Set(vehicles.map((v) => v.brand))].sort()
-  // po wybraniu marki (i kliknięciu "Pokaż oferty") lista modeli zawęża się do tej marki
-  const models = [...new Set(vehicles.filter((v) => !sp.brand || v.brand === sp.brand).map((v) => v.model))].sort()
-
-  let list = vehicles.filter(
-    (v) =>
-      (!sp.brand || v.brand === sp.brand) &&
-      (!sp.model || v.model === sp.model) &&
-      (!sp.bodyType || v.bodyType === sp.bodyType) &&
-      (!sp.fuel || v.fuelType === sp.fuel) &&
-      (!sp.transmission || v.transmission === sp.transmission) &&
-      (!sp.priceFrom || v.price >= Number(sp.priceFrom)) &&
-      (!sp.priceTo || v.price <= Number(sp.priceTo)) &&
-      (!sp.yearFrom || v.year >= Number(sp.yearFrom)) &&
-      (!sp.yearTo || v.year <= Number(sp.yearTo)),
-  )
-
-  const sort = sp.sort ?? 'newest'
-  if (sort === 'price-asc') list = [...list].sort((a, b) => a.price - b.price)
-  else if (sort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price)
-  else list = [...list].sort((a, b) => b.year - a.year)
-
-  const { items, page, totalPages } = paginate(list, Number(sp.page) || 1)
+  const { docs: vehicles, page, totalPages } = await getVehicles(optionalNumber(sp.page), 9, {
+    brand,
+    model,
+    bodyType,
+    priceFrom: optionalNumber(sp.priceFrom),
+    priceTo: optionalNumber(sp.priceTo),
+    yearFrom: optionalNumber(sp.yearFrom),
+    yearTo: optionalNumber(sp.yearTo),
+    fuelType,
+    transmission,
+  })
 
   return (
     <form className="container-page py-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-4xl font-medium md:text-5xl">Samochody na sprzedaż</h1>
-          <p className="mt-2 text-lg">{pluralOffers(list.length)}</p>
+          <p className="mt-2 text-lg">{pluralOffers(vehicles.length)}</p>
         </div>
-        <SortSelect defaultValue={sort} />
+        {/* <SortSelect defaultValue={sort} /> */}
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[278px_1fr]">
@@ -57,37 +60,24 @@ export default async function CarsPage({ searchParams }: { searchParams: Promise
             </Link>
           </div>
 
-          <label className={label}>
-            Marka
-            <div className="mt-2">
-              <Select name="brand" defaultValue={sp.brand ?? ''}>
-                <option value="">Wszystkie marki</option>
-                {brands.map((b) => (
-                  <option key={b}>{b}</option>
-                ))}
-              </Select>
-            </div>
-          </label>
-
-          <label className={label}>
-            Model
-            <div className="mt-2">
-              <Select name="model" defaultValue={sp.model ?? ''}>
-                <option value="">Wszystkie modele</option>
-                {models.map((m) => (
-                  <option key={m}>{m}</option>
-                ))}
-              </Select>
-            </div>
-          </label>
+          <BrandModelSelects
+            key={JSON.stringify([brand, model])}
+            brands={brands}
+            initialBrand={brand}
+            initialModel={model}
+            initialModels={models}
+            showLabels
+          />
 
           <label className={label}>
             Nadwozie
             <div className="mt-2">
-              <Select name="bodyType" defaultValue={sp.bodyType ?? ''}>
+              <Select name="bodyType" defaultValue={bodyType ?? ''}>
                 <option value="">Wszystkie nadwozia</option>
-                {bodyTypes.map((b) => (
-                  <option key={b.slug}>{b.name}</option>
+                {bodyTypes.map(({ id, name }) => (
+                  <option key={id} value={name}>
+                    {name}
+                  </option>
                 ))}
               </Select>
             </div>
@@ -112,10 +102,12 @@ export default async function CarsPage({ searchParams }: { searchParams: Promise
           <label className={label}>
             Paliwo
             <div className="mt-2">
-              <Select name="fuel" defaultValue={sp.fuel ?? ''}>
+              <Select name="fuelType" defaultValue={fuelType ?? ''}>
                 <option value="">Rodzaj paliwa</option>
-                {['Benzyna', 'Diesel', 'Hybryda', 'Elektryczny', 'LPG'].map((f) => (
-                  <option key={f}>{f}</option>
+                {fuelOptions.map(({ value, label }) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
                 ))}
               </Select>
             </div>
@@ -124,10 +116,13 @@ export default async function CarsPage({ searchParams }: { searchParams: Promise
           <label className={label}>
             Skrzynia biegów
             <div className="mt-2">
-              <Select name="transmission" defaultValue={sp.transmission ?? ''}>
+              <Select name="transmission" defaultValue={transmission ?? ''}>
                 <option value="">Rodzaj skrzyni</option>
-                <option>Manualna</option>
-                <option>Automatyczna</option>
+                {transmissionOptions.map(({ value, label }) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
               </Select>
             </div>
           </label>
@@ -138,16 +133,16 @@ export default async function CarsPage({ searchParams }: { searchParams: Promise
         </aside>
 
         <section>
-          {items.length === 0 ? (
+          {vehicles.length === 0 ? (
             <p className="rounded-lg border border-gray-200 p-8 text-center text-gray-500">Brak ofert spełniających kryteria.</p>
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {items.map((c) => (
-                <CarCard key={c.id} car={c} />
+              {vehicles.map((c) => (
+                <CarCard key={c.id} {...c} />
               ))}
             </div>
           )}
-          <Pagination page={page} totalPages={totalPages} basePath="/samochody" params={sp} />
+          <Pagination page={page || 1} totalPages={totalPages} basePath="/samochody" params={sp} />
         </section>
       </div>
     </form>

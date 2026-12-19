@@ -1,6 +1,7 @@
 import { ContactForm } from '@/components/ContactForm'
 import { ClockIcon, MailIcon, PhoneIcon, SmileIcon, SwapIcon } from '@/components/icons'
 import { site } from '@/data/site'
+import { getGeneralData } from '../queries/actions'
 
 const benefits = [
   { Icon: SmileIcon, title: 'Pomocny zespół', text: 'Chętnie odpowiemy na Twoje pytania!' },
@@ -8,7 +9,9 @@ const benefits = [
   { Icon: SwapIcon, title: 'Bez zobowiązań', text: 'Dopiero podpisanie umowy rozpoczyna współpracę' },
 ]
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const data = await getGeneralData()
+
   return (
     <div className="container-page grid gap-12 py-10 md:grid-cols-2">
       <div>
@@ -31,11 +34,11 @@ export default function ContactPage() {
         <ul className="mt-5 space-y-3 text-[15px]">
           <li className="flex items-center gap-3">
             <MailIcon className="size-5 text-brand" />
-            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={`mailto:${data.email}`}>{data.email}</a>
           </li>
           <li className="flex items-center gap-3">
             <PhoneIcon className="size-5 text-brand" />
-            <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
+            <a href={`tel:${data.phone}`}>{data.phone}</a>
           </li>
         </ul>
       </div>

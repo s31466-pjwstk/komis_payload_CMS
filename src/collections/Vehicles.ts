@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { isAdminOrStaff } from '../access/roles'
+import { fuelType, transmission } from '@/lib/options'
 
 export const Vehicles: CollectionConfig = {
   slug: 'vehicles',
@@ -88,23 +89,14 @@ export const Vehicles: CollectionConfig = {
       type: 'select',
       required: true,
       label: 'Rodzaj paliwa',
-      options: [
-        { label: 'Benzyna', value: 'petrol' },
-        { label: 'Diesel', value: 'diesel' },
-        { label: 'Hybryda', value: 'hybrid' },
-        { label: 'Elektryczny', value: 'electric' },
-        { label: 'Benzyna + LPG', value: 'lpg' },
-      ],
+      options: fuelType
     },
     {
       name: 'transmission',
       type: 'select',
       required: true,
       label: 'Skrzynia biegów',
-      options: [
-        { label: 'Manualna', value: 'manual' },
-        { label: 'Automatyczna', value: 'automatic' },
-      ],
+      options: transmission
     },
     {
       name: 'engineVersion',

@@ -14,6 +14,9 @@ export const SiteSettings: GlobalConfig = {
       type: 'upload',
       relationTo: 'media',
       label: 'Logo',
+      access: {
+        read: () => false
+      }
     },
     {
       name: 'phone',

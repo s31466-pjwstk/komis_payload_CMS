@@ -1,13 +1,18 @@
 import Link from 'next/link'
+import { BrandModelSelects } from '@/components/BrandModelSelects'
 import { CarCard } from '@/components/CarCard'
 import { SearchIcon, StarIcon } from '@/components/icons'
-import { Select, inputClass } from '@/components/ui'
-import { bodyTypes, popularBrands, reviews, vehicles } from '@/data/mock'
+import { inputClass } from '@/components/ui'
+import { getBodyTypes, getBrands, getReviews, getVehicles } from './queries/actions'
 
-export default function Home() {
-  const brands = [...new Set(vehicles.map((v) => v.brand))].sort()
-  const models = [...new Set(vehicles.map((v) => v.model))].sort()
-  const latest = [...vehicles].sort((a, b) => b.year - a.year).slice(0, 4)
+export default async function Home() {
+  const [{ docs: latest }, reviews, bodyTypes, brands] = await Promise.all([
+    getVehicles(1, 4),
+    getReviews(),
+    getBodyTypes(),
+    getBrands(),
+  ])
+  const popularBrands = brands.filter(b => b.isPopular === true)
 
   return (
     <>
@@ -28,18 +33,7 @@ export default function Home() {
           action="/samochody"
           className="grid gap-3 rounded-lg bg-white p-4 text-ink shadow-lg sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:p-6"
         >
-          <Select name="brand" aria-label="Marka" defaultValue="">
-            <option value="">Marka</option>
-            {brands.map((b) => (
-              <option key={b}>{b}</option>
-            ))}
-          </Select>
-          <Select name="model" aria-label="Model" defaultValue="">
-            <option value="">Model</option>
-            {models.map((m) => (
-              <option key={m}>{m}</option>
-            ))}
-          </Select>
+          <BrandModelSelects brands={brands} />
           <input
             name="priceTo"
             type="number"
@@ -65,7 +59,9 @@ export default function Home() {
                 href={`/samochody?bodyType=${encodeURIComponent(b.name)}`}
                 className="flex h-[110px] flex-col items-center justify-center gap-1 rounded-lg border border-gray-300 bg-white text-sm hover:border-brand"
               >
-                <img src={b.image} alt="" className="h-14 w-24 object-contain" />
+                {typeof b.coverImage === 'object' && b.coverImage?.url && (
+                  <img src={b.coverImage.url} alt="" className="h-14 w-24 object-contain" />
+                )}
                 {b.name}
               </Link>
             </li>
@@ -78,7 +74,7 @@ export default function Home() {
         <h2 className="text-3xl font-medium">Najnowsze ogłoszenia</h2>
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {latest.map((c) => (
-            <CarCard key={c.id} car={c} />
+            <CarCard key={c.id} {...c} />
           ))}
         </div>
       </section>
@@ -103,7 +99,7 @@ export default function Home() {
                   ))}
                 </div>
                 <blockquote className="mt-3 text-sm leading-snug">„{r.content}”</blockquote>
-                <figcaption className="mt-6 text-sm font-semibold">{r.author}</figcaption>
+                <figcaption className="mt-6 text-sm font-semibold">{r.authorName}</figcaption>
               </figure>
             ))}
           </div>
@@ -116,11 +112,11 @@ export default function Home() {
         <div className="mt-6 flex flex-wrap gap-4">
           {popularBrands.map((b) => (
             <Link
-              key={b}
-              href={`/samochody?brand=${encodeURIComponent(b)}`}
+              key={b.id}
+              href={`/samochody?brand=${encodeURIComponent(b.name)}`}
               className="rounded-md border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold hover:border-brand"
             >
-              {b}
+              {b.name}
             </Link>
           ))}
         </div>
