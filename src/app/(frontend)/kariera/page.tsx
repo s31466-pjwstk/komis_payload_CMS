@@ -1,8 +1,11 @@
 import Link from 'next/link'
 import { BriefcaseIcon, ClockIcon, MapPinIcon } from '@/components/icons'
 import { jobs } from '@/data/mock'
+import { getJobOffers } from '../queries/actions'
 
-export default function CareerPage() {
+export default async function CareerPage() {
+  const jobs = await getJobOffers()
+
   return (
     <div className="container-page py-12">
       <h1 className="text-4xl font-medium md:text-5xl">Kariera</h1>
@@ -32,7 +35,7 @@ export default function CareerPage() {
               </ul>
             </div>
             <Link
-              href={`/kariera/${j.slug}`}
+              href={`/kariera/${j.id}`}
               className="shrink-0 rounded-md bg-brand px-4 py-2.5 text-center text-sm font-semibold text-white hover:opacity-90"
             >
               Zobacz szczegóły

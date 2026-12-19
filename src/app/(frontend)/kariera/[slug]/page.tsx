@@ -1,31 +1,32 @@
+import { RichText } from '@payloadcms/richtext-lexical/react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { BriefcaseIcon, BuildingIcon, ClockIcon } from '@/components/icons'
-import { jobs } from '@/data/mock'
+import { getJobOffer } from '../../queries/actions'
 
 export default async function JobPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const job = jobs.find((j) => j.slug === slug)
+  const job = await getJobOffer(slug)
   if (!job) notFound()
 
   const info = [
-    { label: 'Dział', value: job.department, Icon: BriefcaseIcon },
+    // @ts-expect-error getJobOffer pobiera dane działu, ale typ Payload dopuszcza też samo ID.
+    { label: 'Dział', value: job.department.name, Icon: BriefcaseIcon },
     { label: 'Tryb pracy', value: job.workMode, Icon: BuildingIcon },
     { label: 'Rodzaj umowy', value: job.contractType, Icon: BriefcaseIcon },
     { label: 'Wymiar pracy', value: job.workload, Icon: ClockIcon },
   ]
 
-  const sections = [
-    { title: 'Twoje zadania', items: job.responsibilities },
-    { title: 'Czego oczekujemy', items: job.requirements },
-    { title: 'Mile widziane', items: job.niceToHave },
-  ].filter((s) => s.items.length > 0)
-
   return (
     <>
       <Breadcrumbs
-        items={[{ label: 'Strona główna', href: '/' }, { label: 'Kariera', href: '/kariera' }, { label: job.department }]}
+        items={[
+          { label: 'Strona główna', href: '/' },
+          { label: 'Kariera', href: '/kariera' },
+          // @ts-expect-error getJobOffer pobiera dane działu, ale typ Payload dopuszcza też samo ID.
+          { label: job.department.name },
+        ]}
       />
 
       <div className="border-b border-gray-200">
@@ -36,17 +37,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
 
       <div className="container-page grid gap-10 py-10 lg:grid-cols-[2fr_1fr]">
         <div>
-          <p className="text-[15px] leading-6">{job.intro}</p>
-          {sections.map((s) => (
-            <section key={s.title} className="mt-6">
-              <h2 className="text-2xl font-medium">{s.title}</h2>
-              <ul className="mt-3 space-y-2 text-[15px] text-gray-600">
-                {s.items.map((it) => (
-                  <li key={it}>{it}</li>
-                ))}
-              </ul>
-            </section>
-          ))}
+          <RichText data={job.description} />
         </div>
 
         <aside className="h-fit rounded-lg border border-gray-200 bg-white">
