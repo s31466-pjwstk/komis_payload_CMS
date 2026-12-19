@@ -11,6 +11,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
   if (!job) notFound()
 
   const info = [
+    // @ts-expect-error getJobOffer pobiera dane działu, ale typ Payload dopuszcza też samo ID.
     { label: 'Dział', value: job.department.name, Icon: BriefcaseIcon },
     { label: 'Tryb pracy', value: job.workMode, Icon: BuildingIcon },
     { label: 'Rodzaj umowy', value: job.contractType, Icon: BriefcaseIcon },
@@ -23,6 +24,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
         items={[
           { label: 'Strona główna', href: '/' },
           { label: 'Kariera', href: '/kariera' },
+          // @ts-expect-error getJobOffer pobiera dane działu, ale typ Payload dopuszcza też samo ID.
           { label: job.department.name },
         ]}
       />
