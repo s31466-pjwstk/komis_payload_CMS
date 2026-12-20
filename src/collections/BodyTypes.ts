@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { isAdminOrStaff } from '../access/roles'
+import { Validators } from '@/fields/Validators'
+import { revalidatePath } from 'next/cache'
 
 export const BodyTypes: CollectionConfig = {
   slug: 'body-types',
@@ -23,6 +25,7 @@ export const BodyTypes: CollectionConfig = {
       required: true,
       unique: true,
       label: 'Typ nadwozia',
+      hooks: { beforeValidate: [Validators.trimString] },
     },
     {
       name: 'slug',
@@ -30,6 +33,8 @@ export const BodyTypes: CollectionConfig = {
       required: true,
       unique: true,
       label: 'Slug (URL)',
+      hooks: { beforeValidate: [Validators.trimString] },
+      validate: Validators.slug,
     },
     {
       name: 'coverImage',

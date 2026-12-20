@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { isAdminOrStaff } from '../access/roles'
+import { Validators } from '@/fields/Validators'
+import { revalidatePath } from 'next/cache'
 
 export const Brands: CollectionConfig = {
   slug: 'brands',
@@ -23,6 +25,7 @@ export const Brands: CollectionConfig = {
       required: true,
       unique: true,
       label: 'Nazwa marki',
+      hooks: { beforeValidate: [Validators.trimString] },
     },
     {
       name: 'slug',
@@ -30,6 +33,8 @@ export const Brands: CollectionConfig = {
       required: true,
       unique: true,
       label: 'Slug (URL)',
+      hooks: { beforeValidate: [Validators.trimString] },
+      validate: Validators.slug,
     },
     {
       name: 'isPopular',

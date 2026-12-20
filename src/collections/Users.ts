@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { isAdmin, isAdminFieldLevel, isAdminOrStaff } from '../access/roles'
+import { Validators } from '@/fields/Validators'
+import { revalidatePath } from 'next/cache'
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -26,6 +28,7 @@ export const Users: CollectionConfig = {
       type: 'text',
       required: true,
       label: 'Imię i nazwisko',
+      hooks: { beforeValidate: [Validators.trimString] },
     },
     {
       name: 'role',

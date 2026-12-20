@@ -16,7 +16,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const category = typeof article.category === 'object' ? article.category : null
   const related = (article.relatedArticles ?? []).filter(
     (item): item is Article =>
-      typeof item === 'object' && item?.status === 'published' && item.id !== article.id,
+      typeof item === 'object' && item?.status === 'Opublikowany' && item.id !== article.id,
   )
 
   return (

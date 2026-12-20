@@ -26,8 +26,8 @@ export default async function CarsPage({ searchParams }: { searchParams: Promise
   const models = await getModelsByBrand(brand)
   const model = models.find((m) => m.name === sp.model)?.name ?? ''
   const bodyType = bodyTypes.find(({ name }) => name === sp.bodyType)?.name
-  const fuelType = fuelOptions.find(({ value }) => value === sp.fuelType)?.value
-  const transmission = transmissionOptions.find(({ value }) => value === sp.transmission)?.value
+  const fuelType = fuelOptions.find((value) => value === sp.fuelType)
+  const transmission = transmissionOptions.find((value) => value === sp.transmission)
 
   const { docs: vehicles, page, totalPages } = await getVehicles(optionalNumber(sp.page), 9, {
     brand,
@@ -104,9 +104,9 @@ export default async function CarsPage({ searchParams }: { searchParams: Promise
             <div className="mt-2">
               <Select name="fuelType" defaultValue={fuelType ?? ''}>
                 <option value="">Rodzaj paliwa</option>
-                {fuelOptions.map(({ value, label }) => (
+                {fuelOptions.map((value) => (
                   <option key={value} value={value}>
-                    {label}
+                    {value}
                   </option>
                 ))}
               </Select>
@@ -118,9 +118,9 @@ export default async function CarsPage({ searchParams }: { searchParams: Promise
             <div className="mt-2">
               <Select name="transmission" defaultValue={transmission ?? ''}>
                 <option value="">Rodzaj skrzyni</option>
-                {transmissionOptions.map(({ value, label }) => (
+                {transmissionOptions.map((value) => (
                   <option key={value} value={value}>
-                    {label}
+                    {value}
                   </option>
                 ))}
               </Select>
