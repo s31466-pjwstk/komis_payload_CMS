@@ -14,32 +14,29 @@ export const SiteSettings: GlobalConfig = {
       type: 'upload',
       relationTo: 'media',
       label: 'Logo',
-      access: {
-        read: () => false
-      }
     },
     {
       name: 'phone',
       type: 'text',
       required: true,
-      label: 'Telefon',
+      label: 'Phone',
     },
     {
       name: 'email',
       type: 'email',
       required: true,
-      label: 'E-mail',
+      label: 'Email',
     },
     {
       name: 'address',
       type: 'text',
       required: true,
-      label: 'Adres',
+      label: 'Address',
     },
     {
       name: 'openingHours',
       type: 'text',
-      label: 'Godziny otwarcia',
+      label: 'Opening Hours',
     },
     {
       name: 'socialMediaLink',
@@ -50,11 +47,12 @@ export const SiteSettings: GlobalConfig = {
           name: 'url',
           type: 'text',
           required: true,
-          label: 'Adres URL',
+          label: 'URL',
         },
         {
           name: 'svgLogo',
           type: 'text',
+          required: true,
           label: 'Logo (jako svg)',
         },
       ],

@@ -1,6 +1,8 @@
 import type { CollectionConfig } from 'payload'
-import { isAdminOrStaff } from '../access/roles'
+import { isAdminOrStaff } from '@/access/roles'
 import { fuelType, transmission } from '@/lib/options'
+import { Validators } from '@/fields/Validators'
+import { revalidatePath } from 'next/cache'
 
 export const Vehicles: CollectionConfig = {
   slug: 'vehicles',
@@ -34,18 +36,16 @@ export const Vehicles: CollectionConfig = {
       required: true,
       unique: true,
       label: 'Slug (URL ogłoszenia)',
+      hooks: { beforeValidate: [Validators.trimString] },
+      validate: Validators.slug,
     },
     {
       name: 'status',
       type: 'select',
       required: true,
-      defaultValue: 'draft',
+      defaultValue: 'Szkic',
       label: 'Status ogłoszenia',
-      options: [
-        { label: 'Aktywne', value: 'active' },
-        { label: 'Szkic', value: 'draft' },
-        { label: 'Nieaktywne (samochód sprzedany)', value: 'inactive' },
-      ],
+      options: ['Aktywne', 'Szkic', 'Nieaktywne (samochód sprzedany)'],
     },
     {
       name: 'model',
@@ -65,24 +65,28 @@ export const Vehicles: CollectionConfig = {
       name: 'version',
       type: 'text',
       label: 'Wersja',
+      hooks: { beforeValidate: [Validators.trimString] },
     },
     {
       name: 'year',
       type: 'number',
       required: true,
       label: 'Rok produkcji',
+      validate: Validators.year,
     },
     {
       name: 'price',
       type: 'number',
       required: true,
       label: 'Cena (PLN)',
+      validate: Validators.positiveNumber('Cena'),
     },
     {
       name: 'mileage',
       type: 'number',
       required: true,
       label: 'Przebieg (km)',
+      validate: Validators.nonNegativeNumber('Przebieg'),
     },
     {
       name: 'fuelType',
@@ -102,16 +106,19 @@ export const Vehicles: CollectionConfig = {
       name: 'engineVersion',
       type: 'text',
       label: 'Wersja silnika (np. 2.0 TDI)',
+      hooks: { beforeValidate: [Validators.trimString] },
     },
     {
       name: 'engineCapacity',
       type: 'number',
       label: 'Pojemność silnika (cm³)',
+      validate: Validators.nonNegativeNumber('Pojemność silnika'),
     },
     {
       name: 'enginePower',
       type: 'number',
       label: 'Moc silnika (KM)',
+      validate: Validators.nonNegativeNumber('Moc silnika'),
     },
     {
       name: 'color',
@@ -123,42 +130,21 @@ export const Vehicles: CollectionConfig = {
       type: 'number',
       defaultValue: 5,
       label: 'Liczba miejsc',
+      validate: Validators.seats,
     },
     {
       name: 'vin',
       type: 'text',
       label: 'Numer VIN',
+      hooks: { beforeValidate: [Validators.normalizeVin] },
+      validate: Validators.vin,
     },
     {
-      name: 'description',
-      type: 'textarea',
-      label: 'Opis pojazdu',
-    },
-    {
-      name: 'features',
-      type: 'array',
-      label: 'Wyposażenie',
-      fields: [
-        {
-          name: 'sectionName',
-          type: 'text',
-          required: true,
-          label: 'Nazwa sekcji',
-        },
-        {
-          name: 'items',
-          type: 'array',
-          label: 'Elementy wyposażenia',
-          fields: [
-            {
-              name: 'name',
-              type: 'text',
-              required: true,
-              label: 'Element wyposażenia',
-            },
-          ],
-        },
-      ],
+    name: 'features',
+    type: 'relationship',
+    relationTo: 'features',
+    hasMany: true,
+    label: 'Wyposażenie',
     },
     {
       name: 'images',

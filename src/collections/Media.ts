@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { isAdminOrStaff } from '../access/roles'
+import { Validators } from '@/fields/Validators'
+import { revalidatePath } from 'next/cache'
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -20,6 +22,7 @@ export const Media: CollectionConfig = {
       type: 'text',
       required: true,
       label: 'Tekst alternatywny',
+      hooks: { beforeValidate: [Validators.trimString] },
     },
   ],
 }

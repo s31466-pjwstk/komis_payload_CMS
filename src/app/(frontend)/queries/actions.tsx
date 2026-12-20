@@ -115,7 +115,7 @@ export async function getArticles(page = 1, { categorySlug }: { categorySlug?: s
     collection: 'articles',
     ...paginationOptions(page),
     where: {
-      status: { equals: 'published' },
+      status: { equals: 'Opublikowany' },
       ...(categorySlug ? { 'category.slug': { equals: categorySlug } } : {}),
     },
     depth: 1,
@@ -129,7 +129,7 @@ export async function getArticle(slug: string) {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection: 'articles',
-    where: { slug: { equals: slug }, status: { equals: 'published' } },
+    where: { slug: { equals: slug }, status: { equals: 'Opublikowany' } },
     limit: 1,
     pagination: false,
     depth: 2,

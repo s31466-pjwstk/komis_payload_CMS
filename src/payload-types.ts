@@ -79,6 +79,7 @@ export interface Config {
     'job-offers': JobOffer;
     forms: Form;
     reviews: Review;
+    features: Feature;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -98,6 +99,7 @@ export interface Config {
     'job-offers': JobOffersSelect<false> | JobOffersSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     reviews: ReviewsSelect<false> | ReviewsSelect<true>;
+    features: FeaturesSelect<false> | FeaturesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -176,6 +178,7 @@ export interface User {
 export interface Media {
   id: number;
   alt: string;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -231,36 +234,36 @@ export interface BodyType {
 export interface Vehicle {
   id: number;
   slug: string;
-  status: 'active' | 'draft' | 'inactive';
+  status: 'Aktywne' | 'Szkic' | 'Nieaktywne (samochód sprzedany)';
   model: number | Model;
   bodyType: number | BodyType;
   version?: string | null;
   year: number;
   price: number;
   mileage: number;
-  fuelType: 'petrol' | 'diesel' | 'hybrid' | 'electric' | 'lpg';
-  transmission: 'manual' | 'automatic';
+  fuelType: 'Benzyna' | 'Diesel' | 'Hybryda' | 'Elektryczny' | 'Benzyna + LPG';
+  transmission: 'Manualna' | 'Automatyczna';
   engineVersion?: string | null;
   engineCapacity?: number | null;
   enginePower?: number | null;
   color?: string | null;
   seats?: number | null;
   vin?: string | null;
-  description?: string | null;
-  features?:
-    | {
-        sectionName: string;
-        items?:
-          | {
-              name: string;
-              id?: string | null;
-            }[]
-          | null;
-        id?: string | null;
-      }[]
-    | null;
+  features?: (number | Feature)[] | null;
   images: number | Media;
   createdBy?: (number | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "features".
+ */
+export interface Feature {
+  id: number;
+  name: string;
+  sectionName:
+    'Bezpieczeństwo' | 'Komfort' | 'Multimedia' | 'Oświetlenie' | 'Systemy wspomagania' | 'Wygląd zewnętrzny' | 'Inne';
   updatedAt: string;
   createdAt: string;
 }
@@ -299,7 +302,7 @@ export interface Article {
     };
     [k: string]: unknown;
   };
-  status: 'draft' | 'published';
+  status: 'Szkic' | 'Opublikowany';
   category: number | BlogCategory;
   coverImage: number | Media;
   relatedArticles?: (number | Article)[] | null;
@@ -325,9 +328,9 @@ export interface JobOffer {
   id: number;
   title: string;
   department: number | Department;
-  workMode: 'onsite' | 'hybrid' | 'remote';
-  workload: 'full-time' | 'part-time';
-  contractType: 'employment' | 'b2b' | 'mandate';
+  workMode: 'Stacjonarnie' | 'Hybrydowo' | 'Zdalnie';
+  workload: 'Pełny etat' | 'Część etatu';
+  contractType: 'Umowa o pracę' | 'B2B' | 'Umowa zlecenie';
   description: {
     root: {
       type: string;
@@ -445,6 +448,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'reviews';
         value: number | Review;
+      } | null)
+    | ({
+        relationTo: 'features';
+        value: number | Feature;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -519,6 +526,7 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -585,19 +593,7 @@ export interface VehiclesSelect<T extends boolean = true> {
   color?: T;
   seats?: T;
   vin?: T;
-  description?: T;
-  features?:
-    | T
-    | {
-        sectionName?: T;
-        items?:
-          | T
-          | {
-              name?: T;
-              id?: T;
-            };
-        id?: T;
-      };
+  features?: T;
   images?: T;
   createdBy?: T;
   updatedAt?: T;
@@ -681,6 +677,16 @@ export interface ReviewsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "features_select".
+ */
+export interface FeaturesSelect<T extends boolean = true> {
+  name?: T;
+  sectionName?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -733,7 +739,7 @@ export interface SiteSetting {
   socialMediaLink?:
     | {
         url: string;
-        svgLogo?: string | null;
+        svgLogo: string;
         id?: string | null;
       }[]
     | null;

@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { isAdminOrStaff } from '../access/roles'
+import { Validators } from '@/fields/Validators'
+import { revalidatePath } from 'next/cache'
 
 export const Reviews: CollectionConfig = {
   slug: 'reviews',
@@ -22,6 +24,7 @@ export const Reviews: CollectionConfig = {
       type: 'text',
       required: true,
       label: 'Autor opinii',
+      hooks: { beforeValidate: [Validators.trimString] },
     },
     {
       name: 'rating',
@@ -37,6 +40,7 @@ export const Reviews: CollectionConfig = {
       type: 'textarea',
       required: true,
       label: 'Treść opinii',
+      hooks: { beforeValidate: [Validators.trimString] },
     },
   ],
 }

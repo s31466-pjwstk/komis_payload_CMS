@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { isAdminOrStaff } from '../access/roles'
+import { Validators } from '@/fields/Validators'
+import { revalidatePath } from 'next/cache'
 
 export const Articles: CollectionConfig = {
   slug: 'articles',
@@ -32,6 +34,7 @@ export const Articles: CollectionConfig = {
       type: 'text',
       required: true,
       label: 'Tytuł artykułu',
+      hooks: { beforeValidate: [Validators.trimString] },
     },
     {
       name: 'slug',
@@ -39,12 +42,15 @@ export const Articles: CollectionConfig = {
       required: true,
       unique: true,
       label: 'Slug (URL)',
+      hooks: { beforeValidate: [Validators.trimString] },
+      validate: Validators.slug,
     },
     {
       name: 'excerpt',
       type: 'textarea',
       required: true,
       label: 'Krótki opis',
+      hooks: { beforeValidate: [Validators.trimString] },
     },
     {
       name: 'content',
@@ -56,12 +62,9 @@ export const Articles: CollectionConfig = {
       name: 'status',
       type: 'select',
       required: true,
-      defaultValue: 'draft',
+      defaultValue: 'Szkic',
       label: 'Status publikacji',
-      options: [
-        { label: 'Szkic', value: 'draft' },
-        { label: 'Opublikowany', value: 'published' },
-      ],
+      options: ['Szkic', 'Opublikowany'],
     },
     {
       name: 'category',
@@ -84,6 +87,7 @@ export const Articles: CollectionConfig = {
       hasMany: true,
       maxRows: 3,
       label: 'Polecane artykuły',
+      validate: Validators.notSelfRelated,
     },
     {
       name: 'author',

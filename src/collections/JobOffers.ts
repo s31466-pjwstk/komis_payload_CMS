@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { isAdminOrStaff } from '../access/roles'
+import { Validators } from '@/fields/Validators'
+import { revalidatePath } from 'next/cache'
 
 export const JobOffers: CollectionConfig = {
   slug: 'job-offers',
@@ -32,6 +34,7 @@ export const JobOffers: CollectionConfig = {
       type: 'text',
       required: true,
       label: 'Nazwa stanowiska',
+      hooks: { beforeValidate: [Validators.trimString] },
     },
     {
       name: 'department',
@@ -45,33 +48,22 @@ export const JobOffers: CollectionConfig = {
       type: 'select',
       required: true,
       label: 'Tryb pracy',
-      options: [
-        { label: 'Stacjonarnie', value: 'onsite' },
-        { label: 'Hybrydowo', value: 'hybrid' },
-        { label: 'Zdalnie', value: 'remote' },
-      ],
+      options: ['Stacjonarnie', 'Hybrydowo', 'Zdalnie'],
     },
     {
       name: 'workload',
       type: 'select',
       required: true,
-      defaultValue: 'full-time',
+      defaultValue: 'Pełny etat',
       label: 'Wymiar pracy',
-      options: [
-        { label: 'Pełny etat', value: 'full-time' },
-        { label: 'Część etatu', value: 'part-time' },
-      ],
+      options: ['Pełny etat', 'Część etatu'],
     },
     {
       name: 'contractType',
       type: 'select',
       required: true,
       label: 'Rodzaj umowy',
-      options: [
-        { label: 'Umowa o pracę', value: 'employment' },
-        { label: 'B2B', value: 'b2b' },
-        { label: 'Umowa zlecenie', value: 'mandate' },
-      ],
+      options: ['Umowa o pracę', 'B2B', 'Umowa zlecenie'],
     },
     {
       name: 'description',

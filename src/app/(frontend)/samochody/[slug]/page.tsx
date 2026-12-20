@@ -3,6 +3,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { CheckIcon } from '@/components/icons'
 import { formatKm, formatPrice } from '@/lib/format'
 import { fuelTypes, transmissions } from '@/lib/vehicleOptions'
+import type { Feature } from '@/payload-types'
 import { getGeneralData, getVehicle } from '../../queries/actions'
 
 type Row = [string, string | number | null | undefined]
@@ -14,7 +15,19 @@ export default async function CarPage({ params }: { params: Promise<{ slug: stri
 
   const { phone } = await getGeneralData()
   const title = [car.brand, car.model].filter(Boolean).join(' ') || car.slug
-  const features = car.features?.filter((group) => group.items?.length) ?? []
+
+  const featureObjects = (car.features ?? []).filter(
+    (item): item is Feature => typeof item === 'object' && item !== null,
+  )
+
+  const featureGroups = Object.entries(
+    featureObjects.reduce<Record<string, Feature[]>>((acc, feature) => {
+      const section = feature.sectionName || 'Inne'
+      if (!acc[section]) acc[section] = []
+      acc[section].push(feature)
+      return acc
+    }, {}),
+  )
 
   const basic: Row[] = [
     ['Marka', car.brand],
@@ -69,22 +82,21 @@ export default async function CarPage({ params }: { params: Promise<{ slug: stri
 
       <section className="container-page">
         <h2 className="text-3xl font-medium">Wszystko o tym samochodzie</h2>
-        {car.description && <p className="mt-5 whitespace-pre-line leading-7">{car.description}</p>}
         <div className="mt-8 grid gap-10 md:grid-cols-2">
           <SpecTable title="Podstawowe informacje" rows={basic} />
           <SpecTable title="Silnik i napęd" rows={engine} />
         </div>
       </section>
 
-      {features.length > 0 && (
+      {featureGroups.length > 0 && (
         <section className="container-page pb-16 pt-14">
           <h2 className="text-3xl font-medium">Wyposażenie</h2>
           <div className="mt-8 grid gap-10 md:grid-cols-2">
-            {features.map((group) => (
-              <div key={group.id ?? group.sectionName}>
-                <h3 className="text-xl font-medium">{group.sectionName}</h3>
+            {featureGroups.map(([sectionName, items]) => (
+              <div key={sectionName}>
+                <h3 className="text-xl font-medium">{sectionName}</h3>
                 <ul className="mt-4 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
-                  {group.items?.map((item) => (
+                  {items.map((item) => (
                     <li key={item.id ?? item.name} className="flex items-start gap-2">
                       <CheckIcon className="mt-0.5 size-4 shrink-0 text-brand" />
                       {item.name}

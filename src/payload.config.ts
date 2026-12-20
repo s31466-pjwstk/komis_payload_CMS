@@ -19,8 +19,11 @@ import { Articles } from './collections/Articles'
 import { Departments } from './collections/Departments'
 import { JobOffers } from './collections/JobOffers'
 import { Forms } from './collections/Forms'
+import { Features } from './collections/Features'
 import { Reviews } from './collections/Reviews'
 import { SiteSettings } from './globals/SiteSettings'
+
+import { revalidateAfterChange, revalidateAfterDelete } from './hooks/revalidateAll'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -38,6 +41,29 @@ const allowedOrigins = [
   'http://localhost:3000',
 ].filter(Boolean) as string[]
 
+const allCollections = [
+  Users,
+  Media,
+  Brands,
+  Models,
+  BodyTypes,
+  Vehicles,
+  BlogCategories,
+  Articles,
+  Departments,
+  JobOffers,
+  Forms,
+  Reviews,
+  Features,
+].map((collection) => ({
+  ...collection,
+  hooks: {
+    ...collection.hooks,
+    afterChange: [...(collection.hooks?.afterChange ?? []), revalidateAfterChange],
+    afterDelete: [...(collection.hooks?.afterDelete ?? []), revalidateAfterDelete],
+  },
+}))
+
 export default buildConfig({
   serverURL,
   cors: allowedOrigins,
@@ -53,19 +79,7 @@ export default buildConfig({
     fallbackLanguage: 'pl',
   },
   
-  collections: [Users,
-  Media,
-  Brands,
-  Models,
-  BodyTypes,
-  Vehicles,
-  BlogCategories,
-  Articles,
-  Departments,
-  JobOffers,
-  Forms,
-  Reviews,
-  ],
+  collections: allCollections,
   globals: [
   SiteSettings,
   ],
