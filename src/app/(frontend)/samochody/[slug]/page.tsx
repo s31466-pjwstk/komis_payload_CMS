@@ -38,6 +38,7 @@ export default async function CarPage({ params }: { params: Promise<{ slug: stri
     ['Nadwozie', car.bodyType],
     ['Kolor', car.color],
     ['Liczba miejsc', car.seats],
+    ['VIN', car.vin],
   ]
   const engine: Row[] = [
     ['Paliwo', fuelTypes[car.fuelType]],
@@ -120,7 +121,10 @@ function SpecTable({ title, rows }: { title: string; rows: Row[] }) {
         {rows
           .filter(([, v]) => v != null && v !== '')
           .map(([k, v]) => (
-            <div key={k} className="flex justify-between gap-4 border-b border-gray-300 py-3 text-sm">
+            <div
+              key={k}
+              className="flex justify-between gap-4 border-b border-gray-300 py-3 text-sm"
+            >
               <dt className="text-gray-500">{k}</dt>
               <dd className="text-right font-semibold">{v}</dd>
             </div>
