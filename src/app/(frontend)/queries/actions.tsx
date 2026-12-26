@@ -159,8 +159,8 @@ export async function getJobOffers() {
     pagination: false,
     select: jobOfferListFields,
     where: {
-        isActive: {equals: true},
-    }
+      isActive: { equals: true },
+    },
   })
 
   return docs
@@ -183,8 +183,6 @@ export async function getJobOffer(id: number | string) {
     },
   })
   if (!job) return null
-
-  
 
   return job
 }
@@ -281,6 +279,7 @@ export async function getVehicle(slug: string) {
       version: true,
       color: true,
       seats: true,
+      vin: true,
       engineVersion: true,
       engineCapacity: true,
       enginePower: true,
